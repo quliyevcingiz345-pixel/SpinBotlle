@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Spin Oyunu</title>
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  background: #d98c3f;
+}
+
+.container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: 50px auto;
+  border-radius: 50%;
+  background: #f2b56b;
+}
+
+.player {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid white;
+}
+
+.player img {
+  width: 100%;
+  height: 100%;
+}
+
+#bottle {
+  position: absolute;
+  width: 100px;
+  top: 150px;
+  left: 150px;
+  transform-origin: center;
+  transition: transform 4s ease-out;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>?? Spin Oyunu</h2>
+
+<div class="container" id="wheel">
+  <!-- Istifad?çil?r -->
+  <div class="player" style="top:0; left:165px;"><img src="https://i.pravatar.cc/70?img=1"></div>
+  <div class="player" style="top:80px; right:0;"><img src="https://i.pravatar.cc/70?img=2"></div>
+  <div class="player" style="bottom:80px; right:0;"><img src="https://i.pravatar.cc/70?img=3"></div>
+  <div class="player" style="bottom:0; left:165px;"><img src="https://i.pravatar.cc/70?img=4"></div>
+  <div class="player" style="bottom:80px; left:0;"><img src="https://i.pravatar.cc/70?img=5"></div>
+  <div class="player" style="top:80px; left:0;"><img src="https://i.pravatar.cc/70?img=6"></div>
+
+  <!-- Butulka -->
+  <img id="bottle" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Green_bottle.svg/512px-Green_bottle.svg.png">
+</div>
+
+<button onclick="spin()">Firlat</button>
+
+<h3 id="result"></h3>
+
+<script>
+function spin() {
+  let deg = Math.floor(Math.random() * 3600) + 1000;
+  let bottle = document.getElementById("bottle");
+
+  bottle.style.transform = "rotate(" + deg + "deg)";
+
+  let finalDeg = deg % 360;
+  let players = 6;
+  let sector = 360 / players;
+
+  let winner = Math.floor(finalDeg / sector);
+
+  setTimeout(() => {
+    document.getElementById("result").innerText =
+      "Seçil?n oyunçu: " + (winner + 1);
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
